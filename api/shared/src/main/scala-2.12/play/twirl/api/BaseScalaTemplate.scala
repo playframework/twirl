@@ -8,6 +8,7 @@ import java.util.Optional
 import scala.collection.immutable
 import scala.collection.JavaConverters
 import scala.reflect.ClassTag
+import scala.IterableOnce
 
 case class BaseScalaTemplate[T <: Appendable[T], F <: Format[T]](format: F) {
   // The overloaded methods are here for speed. The compiled templates
@@ -32,7 +33,7 @@ case class BaseScalaTemplate[T <: Appendable[T], F <: Format[T]](format: F) {
         }
       case xml: scala.xml.NodeSeq       => format.raw(xml.toString())
       case escapeds: immutable.Seq[_]   => format.fill(escapeds.map(_display_))
-      case escapeds: TraversableOnce[_] => format.fill(escapeds.map(_display_).toList)
+      case escapeds: IterableOnceIterableOnce[_] => format.fill(escapeds.map(_display_).toList)
       case escapeds: Array[_]           => format.fill(escapeds.view.map(_display_).toList)
       case escapeds: java.util.List[_]  =>
         format.fill(JavaConverters.collectionAsScalaIterableConverter(escapeds).asScala.map(_display_).toList)
