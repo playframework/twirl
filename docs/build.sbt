@@ -6,7 +6,7 @@ import sbtheader.FileType
 import sbtheader.LineCommentCreator
 
 // The docs are a separate sbt build and cannot reuse the root build's Dependencies object.
-val scala33LTSVersion = "3.3.9"
+val scala33LTSVersion = "3.9.0"
 
 lazy val docs = project
   .in(file("."))
