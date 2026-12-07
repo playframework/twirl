@@ -16,6 +16,6 @@ version_option=(-Dproject.version="$twirl_version")
 sbt -v --server "${version_option[@]}" -Dscripted.scala.version="$MATRIX_SCALA" +publishLocal +compiler/publishM2 +apiJVM/publishM2 "++2.12.x; plugin/testFull; plugin/scripted" || exit 1
 sbt shutdown || exit 1
 # Run Gradle while compiler/version.properties still matches the artifacts published by the preceding sbt invocation.
-(cd gradle-twirl && ./gradlew clean check -x spotlessCheck --no-daemon -Pscala.version="$MATRIX_SCALA") || exit 1
+(cd gradle-twirl && ./gradlew clean check -x spotlessCheck --no-daemon --info -Pscala.version="$MATRIX_SCALA") || exit 1
 # A fresh load restores the canonical Scala 3.3 compiler projects before the Scala 3.9 sbt plugin is tested.
 sbt -v --server "${version_option[@]}" -Dscripted.scala.version="$MATRIX_SCALA" "plugin/testFull; plugin/scripted" || exit 1

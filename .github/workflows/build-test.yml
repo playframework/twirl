@@ -55,6 +55,7 @@ jobs:
       scala: 2.12.x, 2.13.x, 3.3.x, 3.9.x, 3.next
       cmd: scripts/test-code.sh
       gradle-build-root: gradle-twirl
+      fail-fast: false
 
   finish:
     name: Finish
