@@ -222,7 +222,7 @@ lazy val plugin = project
         case "2.12" =>
           "1.13.0"
         case "3" =>
-          sbtVersion.value
+          "2.1.0"
       }
     },
     Compile / resourceGenerators += generateVersionFile.taskValue,
