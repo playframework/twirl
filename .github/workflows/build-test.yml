@@ -22,7 +22,7 @@ jobs:
     name: Code Style
     needs:
       - "gradle-validation"
-    uses: playframework/.github/.github/workflows/cmd.yml@v3
+    uses: playframework/.github/.github/workflows/cmd.yml@backport-google-mirror-3.x
     with:
       gradle-build-root: gradle-twirl
       cmd: |
@@ -32,11 +32,11 @@ jobs:
 
   check-binary-compatibility:
     name: Binary Compatibility
-    uses: playframework/.github/.github/workflows/binary-check.yml@v3
+    uses: playframework/.github/.github/workflows/binary-check.yml@backport-google-mirror-3.x
 
   check-docs:
     name: Docs
-    uses: playframework/.github/.github/workflows/cmd.yml@v3
+    uses: playframework/.github/.github/workflows/cmd.yml@backport-google-mirror-3.x
     with:
       cmd: |
         cd docs
@@ -48,16 +48,17 @@ jobs:
       - "check-code-style"
       - "check-binary-compatibility"
       - "check-docs"
-    uses: playframework/.github/.github/workflows/cmd.yml@v3
+    uses: playframework/.github/.github/workflows/cmd.yml@backport-google-mirror-3.x
     with:
       java: 21, 17, 11
       scala: 2.12.x, 2.13.x, 3.x
       cmd: scripts/test-code.sh
       gradle-build-root: gradle-twirl
+      fail-fast: false
 
   finish:
     name: Finish
     if: github.event_name == 'pull_request'
     needs: # Should be last
       - "tests"
-    uses: playframework/.github/.github/workflows/rtm.yml@v3
+    uses: playframework/.github/.github/workflows/rtm.yml@backport-google-mirror-3.x
