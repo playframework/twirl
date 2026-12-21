@@ -6,6 +6,6 @@ lazy val sbtTwirl = ProjectRef(Path.fileProperty("user.dir").getParentFile, "plu
 
 resolvers += Resolver.sonatypeCentralSnapshots
 
-addSbtPlugin("org.playframework" % "play-docs-sbt-plugin" % sys.props.getOrElse("play.version", "3.1.0-M10-8e58e0a9-SNAPSHOT"))
+addSbtPlugin("org.playframework" % "play-docs-sbt-plugin" % sys.props.getOrElse("play.version", "3.1.0-M10-356a652e-SNAPSHOT"))
 addSbtPlugin("com.github.sbt"    % "sbt-header"           % "5.11.0")
 addSbtPlugin("org.scalameta"     % "sbt-scalafmt"         % "2.6.2")
