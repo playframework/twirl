@@ -174,6 +174,16 @@ lazy val mavenPlugin = project
       .dependsOn(apiJvm / publishM2)
       .value,
     libraryDependencies += "org.codehaus.plexus" % "plexus-utils" % "4.3.0",
+    // Scripted tests need the dependencies in the Maven distribution POM. There is no apache-maven JAR.
+    // Use a metadata artifact because sbt 2 treats pomOnly() as a BOM and drops the Maven CLI dependencies.
+    libraryDependencies ~= (_.map { dep =>
+      if (
+        dep.organization == "org.apache.maven" && dep.name == "apache-maven" &&
+        dep.configurations.contains(MavenConf.name)
+      )
+        dep.artifacts(Artifact(dep.name, "metadata", "pom"))
+      else dep
+    }),
     Compile / headerSources ++= (baseDirectory.value / "src" / "maven-test" ** ("*.java" || "*.scala" || "*.scala.html") --- (baseDirectory.value ** "target" ** "*")).get,
     mimaFailOnNoPrevious := false,
   )
